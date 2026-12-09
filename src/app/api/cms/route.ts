@@ -29,8 +29,7 @@ export async function GET(request: Request) {
         'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60',
       },
     })
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'CMS fetch failed'
-    return NextResponse.json({ ok: false, message }, { status: 502 })
+  } catch {
+    return NextResponse.json({ ok: false, message: 'CMS fetch failed' }, { status: 502 })
   }
 }

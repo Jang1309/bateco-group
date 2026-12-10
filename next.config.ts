@@ -94,6 +94,7 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    agentUpgrade: 'security',
     webVitalsAttribution: ['CLS', 'LCP'],
     // next-intl rewrite (/tin-tuc → /vi/tin-tuc) làm lệch hash header RSC
     // → prefetch Link bị 307?_rsc=... lặp vô hạn. Tắt validate để cắt vòng đó.

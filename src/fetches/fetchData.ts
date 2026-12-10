@@ -2,6 +2,9 @@
 
 import { CACHE_REVALIDATE } from '@/configs/cache'
 import ENV from '@/configs/env'
+import { createCmsMediaRewriter } from '@/lib/cms-media'
+
+const { rewriteCmsMedia, isCmsPermalink } = createCmsMediaRewriter(ENV.CMS)
 
 export type RequestPostGuest = {
   api: string
@@ -37,7 +40,12 @@ export default async function fetchData(request: RequestPostGuest) {
       throw new Error('Failed to fetch data')
     }
 
-    return res.json()
+    return JSON.parse(await res.text(), (key, value) => {
+      if (typeof value !== 'string') return value
+      const rewritten = rewriteCmsMedia(value)
+      // Cards build public links from route keys and slugs instead of using CMS permalinks.
+      return key === 'link' && isCmsPermalink(rewritten) ? undefined : rewritten
+    })
   } catch (error: unknown) {
     // Convert the error to a string or handle based on its type
     const errorMessage = error instanceof Error ? error.message : String(error)

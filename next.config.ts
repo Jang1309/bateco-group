@@ -3,6 +3,7 @@ import type { NextConfig } from 'next/dist/server/config-shared'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 import '@/configs/env'
+import { CMS_MEDIA_CSP } from '@/lib/cms-media'
 
 const withNextIntl = createNextIntlPlugin()
 const withBundleAnalyzer = bundleAnalyzer({
@@ -39,7 +40,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "media-src 'self' blob: https:",
-      "connect-src 'self' https://cms.bateco-investment.vn https://cms.bateco.vn https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
       "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -85,6 +86,10 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/media/:path*',
+        headers: [{ key: 'Content-Security-Policy', value: CMS_MEDIA_CSP }],
       },
     ]
   },

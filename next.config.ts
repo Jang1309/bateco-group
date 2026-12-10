@@ -81,6 +81,20 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
 
+  turbopack: {
+    rules: {
+      '*': {
+        condition: {
+          all: [
+            'browser',
+            { path: /\/next\/dist\/(?:client\/app-bootstrap|compiled\/process\/browser)\.js$/ },
+          ],
+        },
+        loaders: ['./scripts/hide-next-version.js'],
+      },
+    },
+  },
+
   async headers() {
     return [
       {

@@ -1,4 +1,4 @@
-import type { AboutContent } from '@/views/about/data'
+import type { IntroductionResponse } from '@/interfaces/introduction.interface'
 import AboutEcosystem from '@/views/about/ecosystem'
 import AboutHero from '@/views/about/hero'
 import AboutHistory from '@/views/about/history'
@@ -7,18 +7,31 @@ import AboutMessage from '@/views/about/message'
 import AboutPillars from '@/views/about/pillars'
 
 type AboutViewProps = {
-  content: AboutContent
+  locale: string
+  content?: IntroductionResponse
 }
 
-const AboutView = ({ content }: AboutViewProps) => {
+const AboutView = ({ locale, content }: AboutViewProps) => {
   return (
     <main>
-      <AboutHero hero={content.hero} />
-      <AboutMessage message={content.message} />
-      <AboutPillars pillars={content.pillars} />
-      <AboutLeadership leadership={content.leadership} />
-      <AboutHistory history={content.history} />
-      <AboutEcosystem ecosystem={content.ecosystem} />
+      <AboutHero data={content?.banner} />
+      <AboutMessage data={content?.message} />
+      <AboutPillars
+        locale={locale}
+        data={content?.pillars}
+      />
+      <AboutLeadership
+        locale={locale}
+        data={content?.leadership}
+      />
+      <AboutHistory
+        locale={locale}
+        data={content?.history}
+      />
+      <AboutEcosystem
+        locale={locale}
+        data={content?.ecosystem}
+      />
     </main>
   )
 }

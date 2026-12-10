@@ -1,11 +1,17 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
 import type { HomepagePartners } from '@/interfaces/homepage.interface'
 import { LogoCell, LogoRow } from '@/views/homepage/partners/components/logo-row'
 
 const Partners = ({ data }: { data?: HomepagePartners }) => {
-  const ecosystem = data?.ecosystem?.gallery?.filter(Boolean) || []
-  const partners = data?.partners?.gallery?.filter(Boolean) || []
+  const t = useTranslations('HomePartners')
+  // ACF trả `false` khi gallery trống, không phải mảng rỗng
+  const toList = (gallery?: string[] | false) =>
+    Array.isArray(gallery) ? gallery.filter(Boolean) : []
+  const ecosystem = toList(data?.ecosystem?.gallery)
+  const partners = toList(data?.partners?.gallery)
   const ecosystemTitle = data?.ecosystem?.ecosystem_title || data?.ecosystem?.partners_title
   const partnersTitle = data?.partners?.partners_title || data?.partners?.ecosystem_title
 
@@ -31,7 +37,7 @@ const Partners = ({ data }: { data?: HomepagePartners }) => {
         </div>
 
         {ecosystem.length ? (
-          <LogoRow title={ecosystemTitle || 'Hệ sinh thái'}>
+          <LogoRow title={ecosystemTitle || t('ecosystem')}>
             {ecosystem.map((logo, index) => (
               <LogoCell
                 key={index}
@@ -45,7 +51,7 @@ const Partners = ({ data }: { data?: HomepagePartners }) => {
 
         {partners.length ? (
           <LogoRow
-            title={partnersTitle || 'Đối tác'}
+            title={partnersTitle || t('partners')}
             reverse
           >
             {partners.map((logo, index) => (

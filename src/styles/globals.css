@@ -85,6 +85,32 @@ body {
   display: none !important;
 }
 
+/* Scrollbar của trang — dùng px vì html font-size theo vw */
+html::-webkit-scrollbar {
+  width: 5px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #eef1f5;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #b5935e;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #1a2b48;
+}
+
+/* Firefox; trình duyệt có ::-webkit-scrollbar thì bỏ qua để không bị scrollbar-color ghi đè */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #b5935e #eef1f5;
+  }
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -649,4 +675,45 @@ html > body[data-scroll-locked] {
   overflow: auto !important;
   --removed-body-scroll-bar-size: 0px;
   margin-right: 0 !important;
+}
+
+/* CTA pulse — vòng to quanh icon nhỏ */
+@keyframes ripple_video {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(197, 155, 39, 0.45),
+      0 0 0 0.4rem rgba(197, 155, 39, 0.28),
+      0 0 0 0.85rem rgba(197, 155, 39, 0.12);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0.4rem rgba(197, 155, 39, 0.28),
+      0 0 0 0.85rem rgba(197, 155, 39, 0.12),
+      0 0 0 1.4rem rgba(197, 155, 39, 0);
+  }
+}
+
+.ripple_video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  animation: ripple_video 1.25s linear infinite;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .ripple_video {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Preloader đã xem — ẩn trước paint (script set data-bateco-preloader=seen) */
+html[data-bateco-preloader='seen'] #bateco-preloader {
+  display: none !important;
 }

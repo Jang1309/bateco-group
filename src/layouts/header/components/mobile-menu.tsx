@@ -7,11 +7,12 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useId, useState } from 'react'
 
 import { useIsMobile } from '@/hooks/use-mobile'
-import { Link, usePathname } from '@/i18n/navigation'
+import { Link, toAppHref, usePathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import type { Header, HeaderMenuItem, HeaderNavGroup } from '@/interfaces/siteSetting.interface'
 import { MEGA_ACCENTS } from '@/layouts/header/mega-menu-data'
 import { cn } from '@/lib/utils'
+import { decodeHtmlEntities } from '@/utils/decodeHtmlEntities'
 
 import { Flag, LOCALE_META, useSwitchLocale } from './locale-switcher'
 
@@ -43,13 +44,13 @@ const MobileMegaList = ({ columns, onNavigate }: MobileMegaListProps) => {
                   aria-hidden
                   className={cn('h-[0.75rem] w-[0.1875rem] rounded-full', accent.bar)}
                 />
-                {column.title}
+                {decodeHtmlEntities(column.title)}
               </p>
             ) : null}
             <ul>
               {column.menu?.map((entry, index) => {
-                const href = entry.link?.url || '/'
-                const label = entry.link?.title
+                const href = toAppHref(entry.link?.url || '/')
+                const label = decodeHtmlEntities(entry.link?.title)
                 if (!label) return null
 
                 const active = pathname === href
@@ -119,7 +120,8 @@ export default function MobileMenu({ header }: { header?: Header }) {
     const html = document.documentElement
     const prevOverflow = html.style.overflow
     html.style.overflow = 'hidden'
-    lenis?.stop()
+    // Chỉ stop Lenis trên desktop — stop() + touch làm mất scroll cảm ứng trên mobile
+    if (!isMobile) lenis?.stop()
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -128,7 +130,6 @@ export default function MobileMenu({ header }: { header?: Header }) {
 
     return () => {
       html.style.overflow = prevOverflow
-      // mobile giữ Lenis tắt (LenisMobileOff)
       if (!isMobile) lenis?.start()
       window.removeEventListener('keydown', onKeyDown)
     }
@@ -142,26 +143,29 @@ export default function MobileMenu({ header }: { header?: Header }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className='header-on-scroll relative -mr-[0.625rem] size-[2.75rem] text-[#1A2B48]'
+        className='header-on-scroll relative -mr-[0.625rem] flex size-[2.75rem] items-center justify-center text-[#1A2B48]'
       >
-        <span
-          className={cn(
-            'absolute right-[0.625rem] h-[0.125rem] w-[1.375rem] bg-current transition-transform duration-300 ease-out',
-            open ? 'top-[1.3125rem] rotate-45' : 'top-[1rem]',
-          )}
-        />
-        <span
-          className={cn(
-            'absolute top-[1.3125rem] right-[0.625rem] h-[0.125rem] w-[1.375rem] bg-current transition-opacity duration-200',
-            open && 'opacity-0',
-          )}
-        />
-        <span
-          className={cn(
-            'absolute right-[0.625rem] h-[0.125rem] w-[1.375rem] bg-current transition-transform duration-300 ease-out',
-            open ? 'top-[1.3125rem] -rotate-45' : 'top-[1.625rem]',
-          )}
-        />
+        {/* px thay vì rem: rem theo vw ra pixel lẻ, các vạch bị làm tròn thành dày mỏng khác nhau */}
+        <span className='relative h-[14px] w-[22px]'>
+          <span
+            className={cn(
+              'absolute left-0 h-[2px] w-full bg-current transition-transform duration-300 ease-out',
+              open ? 'top-[6px] rotate-45' : 'top-0',
+            )}
+          />
+          <span
+            className={cn(
+              'absolute top-[6px] left-0 h-[2px] w-full bg-current transition-opacity duration-200',
+              open && 'opacity-0',
+            )}
+          />
+          <span
+            className={cn(
+              'absolute left-0 h-[2px] w-full bg-current transition-transform duration-300 ease-out',
+              open ? 'top-[6px] -rotate-45' : 'top-[12px]',
+            )}
+          />
+        </span>
       </button>
 
       <div
@@ -186,7 +190,7 @@ export default function MobileMenu({ header }: { header?: Header }) {
           >
             {items.map((item, index) => {
               const key = itemKey(item, index)
-              const href = item.link?.url || '/'
+              const href = toAppHref(item.link?.url || '/')
               const active = pathname === href || pathname.startsWith(`${href}/`)
               const columns = hasMega(item) ? item.submenu?.navigation : undefined
               const megaColumns = Array.isArray(columns) ? columns : undefined
@@ -203,7 +207,7 @@ export default function MobileMenu({ header }: { header?: Header }) {
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  {item.link?.title}
+                  {decodeHtmlEntities(item.link?.title)}
                 </span>
               )
 

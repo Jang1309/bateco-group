@@ -84,7 +84,6 @@
     "retry": "Try again",
     "backHome": "Back to home"
   },
-
   "Header": {
     "logoAlt": "BATECO",
     "about": "About",
@@ -164,5 +163,339 @@
     "expand": "Show more",
     "collapse": "Show less",
     "companyLists": "Member and affiliated companies"
+  },
+  "Common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "contentUpdating": "Content is being updated.",
+    "viewAll": "View all",
+    "viewDetail": "View details",
+    "seeMore": "See more",
+    "back": "Back",
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "nextAlt": "Next",
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "label": "Pagination"
+    },
+    "pageN": "Page {n}"
+  },
+  "Footer": {
+    "navHeading": "Navigation",
+    "phoneLabel": "Phone",
+    "emailPlaceholder": "Enter your email",
+    "subscribeAria": "Subscribe to newsletter"
+  },
+  "HomeProjects": {
+    "title": "Featured projects",
+    "viewAll": "View all",
+    "prev": "Previous project",
+    "next": "Next project"
+  },
+  "HomeInvestment": {
+    "title": "Investment ecosystem",
+    "viewAll": "View all",
+    "viewDetail": "View details"
+  },
+  "HomePartners": {
+    "ecosystem": "Ecosystem",
+    "partners": "Partners"
+  },
+  "HomeVision": {
+    "imageN": "Image {n}",
+    "prev": "Previous image",
+    "next": "Next image"
+  },
+  "HomeFootprint": {
+    "mapAlt": "Map of Vietnam"
+  },
+  "Projects": {
+    "eyebrow": "Projects",
+    "heroTitle": "Featured projects",
+    "heroDesc": "Flagship projects by Bateco Group across industrial services, industrial real estate & infrastructure, defense & security, green economy and advanced materials.",
+    "explore": "Explore projects",
+    "featured": "Featured projects",
+    "viewProject": "View project",
+    "other": "Other projects",
+    "empty": "No matching projects found.",
+    "all": "All projects",
+    "filterAria": "Filter by sector",
+    "sortNewest": "Newest",
+    "sortOldest": "Oldest",
+    "searchPlaceholder": "Search projects…",
+    "searchAria": "Search projects",
+    "sortAria": "Sort",
+    "backToList": "Back to Projects",
+    "contactCta": "Partner with us",
+    "related": "Other projects",
+    "prev": "Previous project",
+    "next": "Next project",
+    "goto": "Go to project {n}",
+    "galleryMore": "View {n} more photos",
+    "galleryClose": "Close",
+    "galleryPrev": "Previous photo",
+    "galleryNext": "Next photo",
+    "specSector": "Sector",
+    "specLocation": "Location",
+    "specDate": "Published",
+    "loading": "Loading…",
+    "galleryViewImage": "View image {n} of {title}",
+    "galleryAlt": "{title} - image {n}",
+    "galleryCounter": "{title} — image {n}/{total}",
+    "galleryGoto": "Go to image {n}"
+  },
+  "News": {
+    "eyebrow": "News",
+    "heroTitle": "News",
+    "heroDesc": "The latest on Bateco Group’s operations, projects, awards and corporate culture.",
+    "featured": "Featured news",
+    "spotlight": "Spotlight",
+    "readMore": "View details",
+    "seeMore": "See more",
+    "viewAll": "View all",
+    "prev": "Previous article",
+    "next": "Next article",
+    "all": "All",
+    "filterAria": "Filter by category",
+    "categoryEmpty": "No articles in this category yet.",
+    "emptyTitle": "No news yet",
+    "emptyDesc": "There are no articles matching your filters.",
+    "emptyCta": "View all news",
+    "backToList": "Back to News",
+    "related": "Related news",
+    "contactCta": "Contact us",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy link"
+  },
+  "Careers": {
+    "loading": "Loading open positions…",
+    "heroTitle": "Careers",
+    "heroSubtitle": "Join Bateco",
+    "heroDesc": "Explore career opportunities at Bateco Group — a professional environment, clear growth paths and competitive benefits.",
+    "viewDetail": "View details",
+    "applyNow": "Apply now",
+    "backToList": "Back to Careers",
+    "eyebrow": "Careers",
+    "openPositions": "Open positions",
+    "results": "{count} matching roles",
+    "empty": "No matching roles found.",
+    "searchPlaceholder": "Search roles…",
+    "searchAria": "Search roles",
+    "allDepartments": "All departments",
+    "allLocations": "All locations",
+    "allTypes": "All employment types",
+    "filterAria": "Career filters",
+    "department": "Department",
+    "location": "Location",
+    "type": "Type",
+    "salary": "Salary",
+    "deadline": "Deadline",
+    "description": "Job description",
+    "requirements": "Requirements",
+    "benefits": "Benefits",
+    "applyTitle": "Apply for this role",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "cv": "CV / Resume",
+    "cvHint": "PDF, DOC, DOCX · max 25MB",
+    "position": "Position",
+    "submit": "Submit application",
+    "submitting": "Submitting…",
+    "success": "Application sent. We will contact you soon.",
+    "error": "Could not submit. Please try again.",
+    "required": "This field is required",
+    "invalidEmail": "Invalid email",
+    "invalidPhone": "Invalid phone number",
+    "cvRequired": "Please attach your CV",
+    "prev": "Previous",
+    "next": "Next",
+    "education": "Education",
+    "openSubtitle": "Explore growth opportunities with us on upcoming projects.",
+    "namePlaceholder": "John Doe",
+    "cvDrop": "Drag & drop or upload your CV",
+    "cvTooLarge": "CV must be 25MB or smaller.",
+    "cvInvalidType": "CV must be PDF, DOC, or DOCX."
+  },
+  "Business": {
+    "seeMore": "See more"
+  },
+  "BusinessDetail": {
+    "exploreProjects": "Explore projects",
+    "contactCta": "Partner with us",
+    "introEyebrow": "Development direction",
+    "projectsEyebrow": "Featured projects",
+    "projectsTitle": "Projects that create",
+    "projectsTitleAccent": "distinctive value",
+    "viewAllProjects": "View all projects",
+    "connect": "Connect with us"
+  },
+  "Investor": {
+    "heroEyebrow": "Investor relations",
+    "heroTitle": "Transparent information for shareholders",
+    "heroDesc": "AGM documents, company profile, disclosures and investor events.",
+    "docsTitle": "Investor relations",
+    "empty": "No documents in this category yet.",
+    "noAttachment": "No attachment available.",
+    "loading": "Loading…",
+    "download": "Download",
+    "view": "View",
+    "statExperience": "Years of experience",
+    "statPartners": "Strategic partners",
+    "statMembers": "Member companies",
+    "statStaff": "Dedicated people"
+  },
+  "Governance": {
+    "heroEyebrow": "Governance documents",
+    "heroTitle": "Corporate governance documents",
+    "heroDesc": "Charters, regulations and governance documents of Bateco Group.",
+    "sidebarTitle": "Governance documents",
+    "report": "Report",
+    "topic": "Topic:",
+    "published": "Published:",
+    "download": "Download",
+    "view": "View",
+    "investorLabel": "Investor",
+    "empty": "No documents in this category yet.",
+    "loading": "Loading…",
+    "companyDocs": "Company documents"
+  },
+  "AboutGovernance": {
+    "sidebarTitle": "Governance documents",
+    "empty": "No documents in this category yet.",
+    "loading": "Loading…"
+  },
+  "Contact": {
+    "connectHeading": "Connect with the Bateco team",
+    "mapTitle": "Map of {city}",
+    "viewMap": "View map →"
+  },
+  "Meta": {
+    "homeTitle": "Bateco Group | Multi-sector investment group",
+    "homeDesc": "Bateco Group — a multi-sector investment group growing through execution capability and lasting value across industry, infrastructure, security and the green economy.",
+    "projectsTitle": "Projects | Bateco Group",
+    "projectsDesc": "Flagship projects by Bateco Group across industrial services, industrial real estate & infrastructure, defense & security, green economy and advanced materials.",
+    "newsTitle": "News | Bateco Group",
+    "newsDesc": "The latest on Bateco Group’s operations, projects, awards and corporate culture.",
+    "newsCategoryTitle": "News categories | Bateco Group",
+    "newsCategoryDesc": "Browse Bateco Group news by category.",
+    "careersTitle": "Careers | Bateco Group",
+    "careersDesc": "Explore career opportunities at Bateco Group — a professional environment, clear growth paths and competitive benefits.",
+    "investorTitle": "Investor Relations | Bateco Group",
+    "investorDesc": "AGM documents, company profile, disclosures, library and investor events from Bateco Group.",
+    "governanceDesc": "Charter, governance regulations and internal governance documents of Bateco Group.",
+    "contactTitle": "Contact | Bateco Group",
+    "contactDesc": "Contact Bateco Group — Hanoi headquarters and branches. Reach our team for fast consultation.",
+    "businessTitle": "Business Sectors | Bateco Group",
+    "businessDesc": "Bateco Group’s multi-sector ecosystem: industrial services, industrial real estate & infrastructure, defense & security, green economy, and advanced materials.",
+    "privacyTitle": "Privacy Policy | Bateco Group",
+    "privacyDesc": "Bateco Group's privacy policy: how we collect, use, store and protect the personal data of our website visitors."
+  },
+  "Privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "intro": "Bateco Group respects your privacy and is committed to protecting your personal data when you visit and use our website.",
+    "updated": "Updated: 10 November 2026",
+    "tocLabel": "Contents",
+    "ctaTitle": "Questions about your personal data?",
+    "ctaDesc": "Get in touch with us for answers or to submit a request about your data.",
+    "ctaButton": "Contact us",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Scope",
+        "paragraphs": [
+          "This policy applies to all personal data Bateco Group (\"we\", \"us\") collects through this website, including when you subscribe to our newsletter, submit a job application or contact us.",
+          "By using the website, you confirm that you have read and agree to this Privacy Policy."
+        ]
+      },
+      {
+        "id": "data-we-collect",
+        "title": "Data we collect",
+        "items": [
+          "Contact details: name, email address and phone number that you provide.",
+          "Job applications: CV, cover letter and information about your education and work experience.",
+          "Technical data: IP address, browser type, device, pages viewed and time of visit.",
+          "Cookies and similar technologies used to operate the website and analyse traffic."
+        ]
+      },
+      {
+        "id": "purposes",
+        "title": "How we use your data",
+        "items": [
+          "To respond to your enquiries, questions and partnership proposals.",
+          "To review applications and contact you during recruitment.",
+          "To send newsletters, project updates and event information you signed up for.",
+          "To analyse and improve website content and experience.",
+          "To comply with our legal obligations."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and analytics",
+        "paragraphs": [
+          "We use cookies and Google Analytics to measure traffic and understand how visitors interact with our content. This data is aggregated and is not used to identify you directly.",
+          "You can disable or delete cookies in your browser settings. Some website features may not work fully when cookies are disabled."
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "Data sharing",
+        "paragraphs": ["We do not sell or rent your personal data. Data is shared only:"],
+        "items": [
+          "With Bateco Group member companies where needed for the purposes above.",
+          "With service providers (hosting, email, analytics) under confidentiality agreements.",
+          "When required by competent authorities in accordance with the law."
+        ]
+      },
+      {
+        "id": "retention-security",
+        "title": "Retention and security",
+        "paragraphs": [
+          "We keep data only as long as needed for the purpose it was collected or as required by law, after which it is deleted or anonymised.",
+          "We apply appropriate technical and organisational measures such as encrypted connections, access control and system monitoring to prevent unauthorised access, loss or disclosure."
+        ]
+      },
+      {
+        "id": "your-rights",
+        "title": "Your rights",
+        "paragraphs": ["Under Vietnamese personal data protection law, you have the right to:"],
+        "items": [
+          "Be informed about and access your personal data.",
+          "Request correction or completion of inaccurate data.",
+          "Withdraw consent and request deletion of your data.",
+          "Unsubscribe from our newsletter at any time.",
+          "Lodge a complaint about how your personal data is processed."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this Privacy Policy to reflect changes in our operations or the law. The new version takes effect once published on this page with its update date."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": [
+          "For any questions or requests about your personal data, please reach Bateco Group via the details on our Contact page. We will respond as soon as possible."
+        ]
+      }
+    ]
+  },
+  "Preloader": {
+    "loading": "Loading",
+    "titles": {
+      "industrial-services": ["Industrial", "Services"],
+      "real-estate": ["Industrial Real Estate &", "Infrastructure"],
+      "defense": ["Defense", "& Security"],
+      "green-economy": ["Green", "Economy"],
+      "materials": ["Advanced", "Materials"]
+    }
   }
 }

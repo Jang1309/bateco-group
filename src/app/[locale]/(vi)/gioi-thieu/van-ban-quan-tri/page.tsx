@@ -1,40 +1,54 @@
-import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
+import { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 
+import endpoints from '@/configs/endpoints'
+import { localePathsFor } from '@/configs/routes'
+import getMetaDataRankMath from '@/fetches/getMetaDataRankMath'
+import { assertPageLocale } from '@/i18n/assert-locale'
+import administrativeDocumentService from '@/services/administrative-document'
+import metadataValues from '@/utils/metadataValues'
 import AboutGovernanceView from '@/views/about-governance'
 
+export function generateStaticParams() {
+  return [{ locale: 'vi' as const }]
+}
 type Props = {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ 'danh-muc'?: string; trang?: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
   const { locale } = await params
-  if (locale === 'en') {
-    return {
-      title: 'Governance Documents | Bateco Group',
-      description:
-        'Company charter, internal governance regulations, board and audit committee operating rules, and information disclosure policy.',
-    }
-  }
-  return {
-    title: 'Văn bản quản trị | Bateco Group',
-    description:
-      'Điều lệ công ty, quy chế nội bộ về quản trị, quy chế HĐQT, UBKT, kiểm toán nội bộ và công bố thông tin của Bateco Group.',
-  }
+  const res = await getMetaDataRankMath(
+    endpoints.administrativeDocument.rank_math[
+      locale as keyof typeof endpoints.administrativeDocument.rank_math
+    ],
+  )
+  const t = await getTranslations({ locale, namespace: 'Meta' })
+  return metadataValues(res, {
+    locale,
+    description: t('governanceDesc'),
+    ...localePathsFor('aboutGovernance', locale),
+  })
 }
 
-const AboutGovernancePage = async ({ params, searchParams }: Props) => {
+const AboutGovernancePage = async ({ params }: Props) => {
   const { locale } = await params
-  setRequestLocale(locale)
+  assertPageLocale(locale, 'vi')
 
-  const { 'danh-muc': categoryId, trang } = await searchParams
-  const page = Number.parseInt(trang ?? '1', 10) || 1
+  const [pageResponse, categoriesResponse] = await Promise.all([
+    administrativeDocumentService.getAdministrativeDocument(locale),
+    administrativeDocumentService.getCategories(locale),
+  ])
 
   return (
     <AboutGovernanceView
-      categoryId={categoryId}
-      page={page}
+      locale={locale}
+      content={pageResponse?.acf}
+      categories={categoriesResponse?.data ?? []}
     />
   )
 }

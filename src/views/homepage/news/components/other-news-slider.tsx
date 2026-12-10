@@ -18,6 +18,8 @@ export type OtherNewsSlide = {
 const NewsCard = ({ item }: { item: OtherNewsSlide }) => (
   <Link
     href={item.href}
+    // Chi tiết tin chưa lấy từ CMS — prefetch RSC vào slug lạ gây 500 InvariantError.
+    prefetch={false}
     className='group flex w-[22rem] shrink-0 flex-col xsm:w-[16rem]'
   >
     <div className='overflow-hidden rounded-[0.125rem] bg-[#f1f5f9] shadow-[0_0.078rem_0.156rem_rgba(0,0,0,0.05)]'>
@@ -26,7 +28,6 @@ const NewsCard = ({ item }: { item: OtherNewsSlide }) => (
         alt={item.title}
         width={512}
         height={279}
-        unoptimized
         className='h-[13rem] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] xsm:h-[10rem]'
       />
     </div>

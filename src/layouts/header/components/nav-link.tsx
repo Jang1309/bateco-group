@@ -1,8 +1,9 @@
 'use client'
 
-import { Link, usePathname } from '@/i18n/navigation'
+import { Link, toAppHref, usePathname } from '@/i18n/navigation'
 import type { ILink } from '@/interfaces/link.interface'
 import { cn } from '@/lib/utils'
+import { decodeHtmlEntities } from '@/utils/decodeHtmlEntities'
 
 type NavLinkProps = {
   link?: ILink
@@ -20,7 +21,7 @@ export default function NavLink({
   onClick,
 }: NavLinkProps) {
   const pathname = usePathname()
-  const href = link?.url || '/'
+  const href = toAppHref(link?.url || '/')
   const active = pathname === href || pathname.startsWith(`${href}/`)
 
   return (
@@ -34,7 +35,7 @@ export default function NavLink({
         className,
       )}
     >
-      {link?.title}
+      {decodeHtmlEntities(link?.title)}
     </Link>
   )
 }

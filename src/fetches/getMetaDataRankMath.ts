@@ -1,12 +1,15 @@
 import { CACHE_TAGS, cacheNext } from '@/configs/cache'
 import ENV from '@/configs/env'
+import { createCmsMediaRewriter } from '@/lib/cms-media'
 import parseRankMathHead from '@/utils/parseRankMathHead'
+
+const { rewriteCmsMedia } = createCmsMediaRewriter(ENV.CMS)
 
 async function parseSeoHeadResponse(res: Response) {
   if (!res.ok) return null
   const data = await res.json()
   if (!data?.success || !data?.head) return null
-  return parseRankMathHead(data.head)
+  return parseRankMathHead(rewriteCmsMedia(data.head))
 }
 
 /** RankMath head by CMS page URL path, e.g. `/linh-vuc-kinh-doanh`. */

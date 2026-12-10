@@ -3,11 +3,52 @@ import type { NextConfig } from 'next/dist/server/config-shared'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 import '@/configs/env'
+import { CMS_MEDIA_CSP } from '@/lib/cms-media'
 
 const withNextIntl = createNextIntlPlugin()
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 })
+
+const securityHeaders = [
+  {
+    key: 'Strict-Transport-Security',
+    value: 'max-age=63072000; includeSubDomains; preload',
+  },
+  {
+    key: 'X-Frame-Options',
+    value: 'SAMEORIGIN',
+  },
+  {
+    key: 'X-Content-Type-Options',
+    value: 'nosniff',
+  },
+  {
+    key: 'Referrer-Policy',
+    value: 'strict-origin-when-cross-origin',
+  },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=()',
+  },
+  {
+    key: 'Content-Security-Policy',
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "media-src 'self' blob: https:",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'self'",
+    ].join('; '),
+  },
+]
 
 const nextConfig: NextConfig = {
   // Cho phép mở dev server từ điện thoại / máy khác qua IP LAN
@@ -40,11 +81,25 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
 
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders,
+      },
+      {
+        source: '/media/:path*',
+        headers: [{ key: 'Content-Security-Policy', value: CMS_MEDIA_CSP }],
+      },
+    ]
+  },
+
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
 
   experimental: {
+    agentUpgrade: 'security',
     webVitalsAttribution: ['CLS', 'LCP'],
     // next-intl rewrite (/tin-tuc → /vi/tin-tuc) làm lệch hash header RSC
     // → prefetch Link bị 307?_rsc=... lặp vô hạn. Tắt validate để cắt vòng đó.
